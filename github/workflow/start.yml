@@ -1,0 +1,16 @@
+name: start.pipeline
+
+on:
+  push:
+    branches: [master]
+
+jobs:
+  postcard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - : actions/setup-node@v3
+        with:
+          node-version: '20'
+      - run: node --version
+      - run: ls
